@@ -6,250 +6,56 @@
 <title>時刻入力UIデモ</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body {
-    font-family: 'Helvetica Neue', Arial, sans-serif;
-    background: #f4f6f9;
-    padding: 40px 20px;
-    color: #333;
-  }
-  h1 {
-    font-size: 18px;
-    font-weight: 600;
-    margin-bottom: 8px;
-    color: #1a1a2e;
-  }
-  .subtitle {
-    font-size: 13px;
-    color: #888;
-    margin-bottom: 32px;
-  }
-
-  /* タブ */
-  .tabs {
-    display: flex;
-    gap: 8px;
-    margin-bottom: 24px;
-  }
-  .tab {
-    padding: 8px 18px;
-    border-radius: 6px;
-    border: 1px solid #ddd;
-    background: #fff;
-    font-size: 13px;
-    cursor: pointer;
-    color: #666;
-    transition: all 0.2s;
-  }
-  .tab.active {
-    background: #3b82f6;
-    border-color: #3b82f6;
-    color: #fff;
-    font-weight: 600;
-  }
-
-  .demo-section {
-    display: none;
-    background: #fff;
-    border-radius: 12px;
-    padding: 28px;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.07);
-    max-width: 560px;
-  }
+  body { font-family: 'Helvetica Neue', Arial, sans-serif; background: #f4f6f9; padding: 40px 20px; color: #333; }
+  h1 { font-size: 18px; font-weight: 600; margin-bottom: 8px; color: #1a1a2e; }
+  .subtitle { font-size: 13px; color: #888; margin-bottom: 32px; }
+  .tabs { display: flex; gap: 8px; margin-bottom: 24px; }
+  .tab { padding: 8px 18px; border-radius: 6px; border: 1px solid #ddd; background: #fff; font-size: 13px; cursor: pointer; color: #666; transition: all 0.2s; }
+  .tab.active { background: #3b82f6; border-color: #3b82f6; color: #fff; font-weight: 600; }
+  .demo-section { display: none; background: #fff; border-radius: 12px; padding: 28px; box-shadow: 0 2px 8px rgba(0,0,0,0.07); max-width: 580px; }
   .demo-section.active { display: block; }
-
-  .section-title {
-    font-size: 13px;
-    font-weight: 700;
-    color: #3b82f6;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    margin-bottom: 20px;
-  }
-
-  /* パターンA：プルダウン型 */
-  .field-row {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    margin-bottom: 16px;
-  }
-  .field-label {
-    width: 80px;
-    font-size: 13px;
-    color: #555;
-    font-weight: 500;
-    flex-shrink: 0;
-  }
-  .time-select {
-    padding: 8px 12px;
-    border: 1px solid #ddd;
-    border-radius: 6px;
-    font-size: 14px;
-    width: 110px;
-    background: #fff;
-    color: #333;
-    cursor: pointer;
-    transition: border-color 0.2s;
-    appearance: none;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23888' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
-    background-repeat: no-repeat;
-    background-position: right 10px center;
-    padding-right: 28px;
-  }
-  .time-select:focus {
-    outline: none;
-    border-color: #3b82f6;
-    box-shadow: 0 0 0 3px rgba(59,130,246,0.15);
-  }
-  .time-select:disabled {
-    background-color: #f5f5f5;
-    color: #bbb;
-    cursor: not-allowed;
-  }
-  .time-select option:disabled {
-    color: #ccc;
-  }
-  .arrow {
-    font-size: 16px;
-    color: #aaa;
-  }
-  .hint {
-    font-size: 12px;
-    color: #3b82f6;
-    margin-top: 4px;
-    min-height: 18px;
-    transition: opacity 0.3s;
-  }
-  .error-hint {
-    color: #ef4444;
-  }
-
-  /* パターンB：グリッド型 */
-  .grid-picker-wrap {
-    display: flex;
-    gap: 16px;
-    align-items: flex-start;
-  }
-  .grid-picker {
-    flex: 1;
-  }
-  .grid-label {
-    font-size: 12px;
-    font-weight: 600;
-    color: #888;
-    margin-bottom: 8px;
-    text-align: center;
-  }
-  .grid-input {
-    width: 100%;
-    padding: 8px 10px;
-    border: 1px solid #ddd;
-    border-radius: 6px;
-    font-size: 14px;
-    text-align: center;
-    font-weight: 600;
-    color: #1a1a2e;
-    margin-bottom: 10px;
-    cursor: pointer;
-    transition: border-color 0.2s;
-  }
-  .grid-input:focus { outline: none; border-color: #3b82f6; }
-  .hour-grid {
-    display: grid;
-    grid-template-columns: repeat(6, 1fr);
-    gap: 4px;
-  }
-  .hour-btn {
-    padding: 6px 2px;
-    border: 1px solid #e5e7eb;
-    border-radius: 4px;
-    font-size: 12px;
-    text-align: center;
-    cursor: pointer;
-    background: #fff;
-    color: #333;
-    transition: all 0.15s;
-    user-select: none;
-  }
-  .hour-btn:hover:not(.disabled) {
-    background: #eff6ff;
-    border-color: #3b82f6;
-    color: #3b82f6;
-  }
-  .hour-btn.selected {
-    background: #3b82f6;
-    border-color: #3b82f6;
-    color: #fff;
-    font-weight: 600;
-  }
-  .hour-btn.disabled {
-    background: #f9fafb;
-    color: #d1d5db;
-    cursor: not-allowed;
-    border-color: #f3f4f6;
-  }
-  .grid-arrow {
-    font-size: 20px;
-    color: #ccc;
-    padding-top: 52px;
-  }
-
-  /* パターンC：テキスト直打ち */
-  .text-input-row {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-  }
-  .text-time-input {
-    width: 100px;
-    padding: 10px 12px;
-    border: 2px solid #e5e7eb;
-    border-radius: 8px;
-    font-size: 18px;
-    font-weight: 600;
-    text-align: center;
-    color: #1a1a2e;
-    letter-spacing: 0.05em;
-    transition: all 0.2s;
-  }
-  .text-time-input:focus {
-    outline: none;
-    border-color: #3b82f6;
-    box-shadow: 0 0 0 3px rgba(59,130,246,0.15);
-  }
-  .text-time-input.error {
-    border-color: #ef4444;
-    box-shadow: 0 0 0 3px rgba(239,68,68,0.15);
-  }
-  .text-time-input.ok {
-    border-color: #10b981;
-  }
-  .validation-msg {
-    font-size: 12px;
-    margin-top: 10px;
-    min-height: 20px;
-    padding: 4px 10px;
-    border-radius: 4px;
-    display: inline-block;
-  }
-  .validation-msg.error { background: #fef2f2; color: #ef4444; }
-  .validation-msg.ok { background: #f0fdf4; color: #10b981; }
-
-  .separator {
-    border: none;
-    border-top: 1px solid #f0f0f0;
-    margin: 20px 0;
-  }
-  .tag {
-    display: inline-block;
-    font-size: 11px;
-    padding: 2px 8px;
-    border-radius: 10px;
-    margin-bottom: 12px;
-    font-weight: 600;
-  }
+  .section-title { font-size: 13px; font-weight: 700; color: #3b82f6; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 20px; }
+  .tag { display: inline-block; font-size: 11px; padding: 2px 8px; border-radius: 10px; margin-bottom: 12px; font-weight: 600; }
   .tag.recommend { background: #eff6ff; color: #3b82f6; }
   .tag.option { background: #f3f4f6; color: #6b7280; }
+
+  /* A */
+  .field-row { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+  .field-label { width: 80px; font-size: 13px; color: #555; font-weight: 500; flex-shrink: 0; }
+  .time-select { padding: 8px 12px; border: 1px solid #ddd; border-radius: 6px; font-size: 14px; width: 110px; background: #fff; color: #333; cursor: pointer; appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23888' d='M6 8L1 3h10z'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 10px center; padding-right: 28px; transition: border-color 0.2s; }
+  .time-select:focus { outline: none; border-color: #3b82f6; box-shadow: 0 0 0 3px rgba(59,130,246,0.15); }
+  .time-select:disabled { background-color: #f5f5f5; color: #bbb; cursor: not-allowed; }
+  .hint { font-size: 12px; color: #3b82f6; margin-top: 4px; min-height: 18px; }
+
+  /* B */
+  .time-picker-group { display: flex; gap: 16px; align-items: flex-start; }
+  .picker-block { flex: 1; }
+  .picker-block-label { font-size: 12px; font-weight: 700; color: #888; text-align: center; margin-bottom: 10px; text-transform: uppercase; letter-spacing: 0.05em; }
+  .time-display { width: 100%; padding: 10px; border: 2px solid #e5e7eb; border-radius: 8px; font-size: 22px; font-weight: 700; text-align: center; color: #1a1a2e; margin-bottom: 10px; letter-spacing: 0.05em; background: #fafafa; transition: all 0.2s; }
+  .time-display.set { border-color: #3b82f6; background: #eff6ff; color: #3b82f6; }
+  .time-display.end-set { border-color: #10b981; background: #f0fdf4; color: #10b981; }
+  .step-label { font-size: 11px; font-weight: 600; color: #bbb; text-align: center; margin-bottom: 6px; }
+  .step-label.active-step { color: #3b82f6; }
+  .grid-section-label { font-size: 10px; color: #bbb; font-weight: 600; letter-spacing: 0.05em; margin-bottom: 4px; text-transform: uppercase; }
+  .hour-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 3px; margin-bottom: 8px; }
+  .min-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 3px; transition: opacity 0.3s; }
+  .min-grid.hidden { opacity: 0.25; pointer-events: none; }
+  .grid-btn { padding: 6px 2px; border: 1px solid #e5e7eb; border-radius: 4px; font-size: 11px; text-align: center; cursor: pointer; background: #fff; color: #444; transition: all 0.15s; user-select: none; font-weight: 500; }
+  .grid-btn:hover:not(.disabled):not(.selected):not(.selected-end) { background: #eff6ff; border-color: #3b82f6; color: #3b82f6; }
+  .grid-btn.selected { background: #3b82f6; border-color: #3b82f6; color: #fff; font-weight: 700; }
+  .grid-btn.selected-end { background: #10b981; border-color: #10b981; color: #fff; font-weight: 700; }
+  .grid-btn.disabled { background: #f9fafb; color: #d1d5db; cursor: not-allowed; border-color: #f3f4f6; }
+  .picker-arrow { font-size: 20px; color: #ccc; padding-top: 55px; flex-shrink: 0; }
+
+  /* C */
+  .text-input-row { display: flex; align-items: center; gap: 12px; }
+  .text-time-input { width: 100px; padding: 10px 12px; border: 2px solid #e5e7eb; border-radius: 8px; font-size: 18px; font-weight: 600; text-align: center; color: #1a1a2e; letter-spacing: 0.05em; transition: all 0.2s; }
+  .text-time-input:focus { outline: none; border-color: #3b82f6; box-shadow: 0 0 0 3px rgba(59,130,246,0.15); }
+  .text-time-input.error { border-color: #ef4444; }
+  .text-time-input.ok { border-color: #10b981; }
+  .validation-msg { font-size: 12px; margin-top: 10px; min-height: 20px; padding: 4px 10px; border-radius: 4px; display: inline-block; }
+  .validation-msg.error { background: #fef2f2; color: #ef4444; }
+  .validation-msg.ok { background: #f0fdf4; color: #10b981; }
 </style>
 </head>
 <body>
@@ -259,206 +65,171 @@
 
 <div class="tabs">
   <div class="tab active" onclick="switchTab('A')">A：プルダウン型</div>
-  <div class="tab" onclick="switchTab('B')">B：グリッド型</div>
+  <div class="tab" onclick="switchTab('B')">B：グリッド型（時→分）</div>
   <div class="tab" onclick="switchTab('C')">C：直打ち型</div>
 </div>
 
-<!-- パターンA -->
+<!-- A：プルダウン（1時間刻み） -->
 <div class="demo-section active" id="tab-A">
   <div class="tag recommend">★ TC現状に最も近い・工数小</div>
-  <div class="section-title">プルダウン選択型</div>
-
+  <div class="section-title">プルダウン選択型（1時間刻み）</div>
   <div class="field-row">
     <div class="field-label">開始時刻</div>
-    <select class="time-select" id="startTime" onchange="onStartChange()">
-      <option value="">-- 選択 --</option>
-    </select>
+    <select class="time-select" id="startTime" onchange="onStartChange()"><option value="">-- 選択 --</option></select>
   </div>
   <div class="field-row">
     <div class="field-label">終了時刻</div>
-    <select class="time-select" id="endTime" disabled>
-      <option value="">-- 先に開始を選択 --</option>
-    </select>
+    <select class="time-select" id="endTime" disabled><option value="">-- 先に開始を選択 --</option></select>
   </div>
   <div class="hint" id="hintA"></div>
 </div>
 
-<!-- パターンB -->
+<!-- B：グリッド（5分刻み） -->
 <div class="demo-section" id="tab-B">
-  <div class="tag option">工数中・視認性高い</div>
-  <div class="section-title">グリッド選択型（現行UIに近い）</div>
-
-  <div class="grid-picker-wrap">
-    <div class="grid-picker">
-      <div class="grid-label">開始時刻</div>
-      <div class="grid-input" id="startDisplay">--:--</div>
-      <div class="hour-grid" id="startGrid"></div>
+  <div class="tag option">工数中・視認性高い・5分刻み</div>
+  <div class="section-title">グリッド選択型（① 時 → ② 分 の2ステップ）</div>
+  <div class="time-picker-group">
+    <div class="picker-block">
+      <div class="picker-block-label">開始時刻</div>
+      <div class="time-display" id="startDisp">--:--</div>
+      <div class="step-label active-step" id="startStepLabel">① 時を選択</div>
+      <div class="grid-section-label">時</div>
+      <div class="hour-grid" id="startHourGrid"></div>
+      <div class="grid-section-label" style="margin-top:6px;">分（5分刻み）</div>
+      <div class="min-grid hidden" id="startMinGrid"></div>
     </div>
-    <div class="grid-arrow">→</div>
-    <div class="grid-picker">
-      <div class="grid-label">終了時刻</div>
-      <div class="grid-input" id="endDisplay">--:--</div>
-      <div class="hour-grid" id="endGrid"></div>
+    <div class="picker-arrow">→</div>
+    <div class="picker-block">
+      <div class="picker-block-label">終了時刻</div>
+      <div class="time-display" id="endDisp">--:--</div>
+      <div class="step-label" id="endStepLabel">③ 時を選択</div>
+      <div class="grid-section-label">時</div>
+      <div class="hour-grid" id="endHourGrid"></div>
+      <div class="grid-section-label" style="margin-top:6px;">分（5分刻み）</div>
+      <div class="min-grid hidden" id="endMinGrid"></div>
     </div>
   </div>
-  <div class="hint" id="hintB" style="margin-top:12px"></div>
+  <div class="hint" id="hintB" style="margin-top:14px;"></div>
 </div>
 
-<!-- パターンC -->
+<!-- C：直打ち -->
 <div class="demo-section" id="tab-C">
   <div class="tag option">工数小・上級者向け</div>
   <div class="section-title">テキスト直打ち＋バリデーション型</div>
-
   <div class="text-input-row">
-    <div>
-      <div style="font-size:12px;color:#888;margin-bottom:4px;">開始</div>
-      <input type="text" class="text-time-input" id="startText" placeholder="10:00" maxlength="5" oninput="onTextChange()" />
-    </div>
+    <div><div style="font-size:12px;color:#888;margin-bottom:4px;">開始</div><input type="text" class="text-time-input" id="startText" placeholder="10:00" maxlength="5" oninput="onTextChange()" /></div>
     <div style="font-size:20px;color:#ccc;margin-top:20px;">→</div>
-    <div>
-      <div style="font-size:12px;color:#888;margin-bottom:4px;">終了</div>
-      <input type="text" class="text-time-input" id="endText" placeholder="18:00" maxlength="5" oninput="onTextChange()" />
-    </div>
+    <div><div style="font-size:12px;color:#888;margin-bottom:4px;">終了</div><input type="text" class="text-time-input" id="endText" placeholder="18:00" maxlength="5" oninput="onTextChange()" /></div>
   </div>
-  <div style="margin-top:10px;">
-    <span class="validation-msg" id="validationMsg"></span>
-  </div>
+  <div style="margin-top:10px;"><span class="validation-msg" id="validationMsg"></span></div>
 </div>
 
 <script>
-// 時刻リスト生成（1時間刻み）
-function generateTimes(minHour = 0) {
-  const times = [];
-  for (let h = minHour; h < 24; h++) {
-    times.push(('0' + h).slice(-2) + ':00');
-  }
-  return times;
+function pad(n){return('0'+n).slice(-2);}
+
+// A：1時間刻み
+function genHours(minH=0){
+  const t=[];for(let h=minH;h<24;h++)t.push(pad(h)+':00');return t;
+}
+const ss=document.getElementById('startTime'),es=document.getElementById('endTime');
+genHours().forEach(t=>ss.add(new Option(t,t)));
+function onStartChange(){
+  const v=ss.value;es.innerHTML='';
+  if(!v){es.disabled=true;es.add(new Option('-- 先に開始を選択 --',''));document.getElementById('hintA').textContent='';return;}
+  const h=parseInt(v.split(':')[0]);es.disabled=false;es.add(new Option('-- 選択 --',''));
+  genHours(h+1).forEach(t=>es.add(new Option(t,t)));
+  document.getElementById('hintA').textContent=`✓ ${v} 以降の時刻のみ選択できます`;
 }
 
-// パターンA 初期化
-const startSelect = document.getElementById('startTime');
-const endSelect = document.getElementById('endTime');
-generateTimes().forEach(t => {
-  const o = new Option(t, t);
-  startSelect.add(o);
-});
-
-function onStartChange() {
-  const val = startSelect.value;
-  endSelect.innerHTML = '';
-  if (!val) {
-    endSelect.disabled = true;
-    endSelect.add(new Option('-- 先に開始を選択 --', ''));
-    document.getElementById('hintA').textContent = '';
-    return;
-  }
-  const startH = parseInt(val.split(':')[0]);
-  endSelect.disabled = false;
-  endSelect.add(new Option('-- 選択 --', ''));
-  generateTimes(startH + 1).forEach(t => {
-    endSelect.add(new Option(t, t));
-  });
-  document.getElementById('hintA').textContent = `✓ ${val} 以降の時刻のみ選択できます`;
-}
-
-// パターンB 初期化
-let selectedStart = null;
-let selectedEnd = null;
-
-function buildGrid(containerId, selectedVal, disabledBefore, onSelect) {
-  const container = document.getElementById(containerId);
-  container.innerHTML = '';
-  for (let h = 0; h < 24; h++) {
-    const label = ('0' + h).slice(-2) + ':00';
-    const btn = document.createElement('div');
-    btn.className = 'hour-btn';
-    btn.textContent = ('0' + h).slice(-2);
-    if (disabledBefore !== null && h <= disabledBefore) {
-      btn.classList.add('disabled');
-    } else {
-      btn.onclick = () => onSelect(h, label);
-    }
-    if (selectedVal === h) btn.classList.add('selected');
-    container.appendChild(btn);
+// B：5分刻みグリッド
+let sH=null,sM=null,eH=null,eM=null;
+function buildHour(id,sel,disUpTo,fn){
+  const g=document.getElementById(id);g.innerHTML='';
+  for(let h=0;h<24;h++){
+    const b=document.createElement('div');b.className='grid-btn';b.textContent=pad(h);
+    if(disUpTo!==null&&h<=disUpTo)b.classList.add('disabled');
+    else b.onclick=()=>fn(h);
+    if(sel===h)b.classList.add(id.startsWith('end')?'selected-end':'selected');
+    g.appendChild(b);
   }
 }
-
-function onStartGridSelect(h, label) {
-  selectedStart = h;
-  selectedEnd = null;
-  document.getElementById('startDisplay').textContent = label;
-  document.getElementById('endDisplay').textContent = '--:--';
-  document.getElementById('hintB').textContent = `✓ ${label} 以降のみ選択可`;
-  buildGrid('startGrid', h, null, onStartGridSelect);
-  buildGrid('endGrid', null, h, onEndGridSelect);
-}
-
-function onEndGridSelect(h, label) {
-  selectedEnd = h;
-  document.getElementById('endDisplay').textContent = label;
-  buildGrid('endGrid', h, selectedStart, onEndGridSelect);
-}
-
-buildGrid('startGrid', null, null, onStartGridSelect);
-buildGrid('endGrid', null, null, onEndGridSelect);
-
-// パターンC
-function isValidTime(str) {
-  return /^\d{2}:\d{2}$/.test(str) && parseInt(str.split(':')[0]) < 24 && parseInt(str.split(':')[1]) < 60;
-}
-
-function onTextChange() {
-  const s = document.getElementById('startText');
-  const e = document.getElementById('endText');
-  const msg = document.getElementById('validationMsg');
-
-  // 自動コロン補完
-  [s, e].forEach(input => {
-    if (input.value.length === 2 && !input.value.includes(':')) {
-      input.value = input.value + ':';
-    }
-  });
-
-  s.className = 'text-time-input';
-  e.className = 'text-time-input';
-  msg.className = 'validation-msg';
-  msg.textContent = '';
-
-  if (!s.value && !e.value) return;
-
-  if (s.value && !isValidTime(s.value)) {
-    s.classList.add('error');
-    msg.className = 'validation-msg error';
-    msg.textContent = '開始時刻の形式が正しくありません（例：10:00）';
-    return;
+function buildMin(id,sel,disUpTo,fn){
+  const g=document.getElementById(id);g.innerHTML='';g.classList.remove('hidden');
+  for(let m=0;m<60;m+=5){
+    const b=document.createElement('div');b.className='grid-btn';b.textContent=pad(m);
+    if(disUpTo!==null&&m<=disUpTo)b.classList.add('disabled');
+    else b.onclick=()=>fn(m);
+    if(sel===m)b.classList.add(id.startsWith('end')?'selected-end':'selected');
+    g.appendChild(b);
   }
-  if (e.value && !isValidTime(e.value)) {
-    e.classList.add('error');
-    msg.className = 'validation-msg error';
-    msg.textContent = '終了時刻の形式が正しくありません（例：18:00）';
-    return;
+}
+function updateDisp(){
+  const sd=document.getElementById('startDisp'),ed=document.getElementById('endDisp');
+  sd.className='time-display';ed.className='time-display';
+  if(sH!==null&&sM!==null){sd.textContent=pad(sH)+':'+pad(sM);sd.classList.add('set');}
+  else if(sH!==null){sd.textContent=pad(sH)+':--';sd.classList.add('set');}
+  else sd.textContent='--:--';
+  if(eH!==null&&eM!==null){ed.textContent=pad(eH)+':'+pad(eM);ed.classList.add('end-set');}
+  else if(eH!==null){ed.textContent=pad(eH)+':--';ed.classList.add('end-set');}
+  else ed.textContent='--:--';
+  const h=document.getElementById('hintB');
+  if(sH!==null&&sM!==null&&eH!==null&&eM!==null){h.textContent=`✓ ${pad(sH)}:${pad(sM)} → ${pad(eH)}:${pad(eM)} 設定完了`;h.style.color='#10b981';}
+  else{h.style.color='#3b82f6';
+    if(sH===null)h.textContent='① 開始の「時」を選んでください';
+    else if(sM===null)h.textContent='② 開始の「分」を選んでください';
+    else if(eH===null)h.textContent='③ 終了の「時」を選んでください';
+    else h.textContent='④ 終了の「分」を選んでください';
   }
-  if (s.value && e.value) {
-    if (e.value <= s.value) {
-      e.classList.add('error');
-      msg.className = 'validation-msg error';
-      msg.textContent = `終了時刻は開始時刻（${s.value}）より後にしてください`;
-    } else {
-      s.classList.add('ok');
-      e.classList.add('ok');
-      msg.className = 'validation-msg ok';
-      msg.textContent = `✓ ${s.value} → ${e.value}　設定OK`;
-    }
+}
+function onSH(h){
+  sH=h;sM=null;eH=null;eM=null;
+  document.getElementById('startStepLabel').textContent='② 分を選択';document.getElementById('startStepLabel').className='step-label active-step';
+  document.getElementById('endStepLabel').textContent='③ 時を選択';document.getElementById('endStepLabel').className='step-label';
+  buildHour('startHourGrid',h,null,onSH);buildMin('startMinGrid',null,null,onSM);
+  document.getElementById('endMinGrid').innerHTML='';document.getElementById('endMinGrid').classList.add('hidden');
+  buildHour('endHourGrid',null,h,onEH);updateDisp();
+}
+function onSM(m){
+  sM=m;
+  document.getElementById('startStepLabel').textContent='✓ 開始確定';document.getElementById('startStepLabel').className='step-label';
+  document.getElementById('endStepLabel').textContent='③ 時を選択';document.getElementById('endStepLabel').className='step-label active-step';
+  buildMin('startMinGrid',m,null,onSM);updateDisp();
+}
+function onEH(h){
+  eH=h;eM=null;
+  document.getElementById('endStepLabel').textContent='④ 分を選択';document.getElementById('endStepLabel').className='step-label active-step';
+  buildHour('endHourGrid',h,sH,onEH);
+  const minM=(sH!==null&&h===sH&&sM!==null)?sM:null;
+  buildMin('endMinGrid',null,minM,onEM);updateDisp();
+}
+function onEM(m){
+  eM=m;
+  document.getElementById('endStepLabel').textContent='✓ 終了確定';document.getElementById('endStepLabel').className='step-label';
+  const minM=(sH!==null&&eH===sH&&sM!==null)?sM:null;
+  buildMin('endMinGrid',m,minM,onEM);updateDisp();
+}
+buildHour('startHourGrid',null,null,onSH);
+buildHour('endHourGrid',null,null,onEH);
+updateDisp();
+
+// C
+function isValid(s){return/^\d{2}:\d{2}$/.test(s)&&parseInt(s.split(':')[0])<24&&parseInt(s.split(':')[1])<60;}
+function onTextChange(){
+  const s=document.getElementById('startText'),e=document.getElementById('endText'),msg=document.getElementById('validationMsg');
+  [s,e].forEach(i=>{if(i.value.length===2&&!i.value.includes(':'))i.value+=':';});
+  s.className='text-time-input';e.className='text-time-input';msg.className='validation-msg';msg.textContent='';
+  if(!s.value&&!e.value)return;
+  if(s.value&&!isValid(s.value)){s.classList.add('error');msg.className='validation-msg error';msg.textContent='開始時刻の形式が正しくありません（例：10:00）';return;}
+  if(e.value&&!isValid(e.value)){e.classList.add('error');msg.className='validation-msg error';msg.textContent='終了時刻の形式が正しくありません（例：18:00）';return;}
+  if(s.value&&e.value){
+    if(e.value<=s.value){e.classList.add('error');msg.className='validation-msg error';msg.textContent=`終了時刻は開始時刻（${s.value}）より後にしてください`;}
+    else{s.classList.add('ok');e.classList.add('ok');msg.className='validation-msg ok';msg.textContent=`✓ ${s.value} → ${e.value}　設定OK`;}
   }
 }
 
-function switchTab(id) {
-  document.querySelectorAll('.tab').forEach((t, i) => {
-    t.classList.toggle('active', ['A','B','C'][i] === id);
-  });
-  document.querySelectorAll('.demo-section').forEach(s => {
-    s.classList.toggle('active', s.id === 'tab-' + id);
-  });
+function switchTab(id){
+  document.querySelectorAll('.tab').forEach((t,i)=>t.classList.toggle('active',['A','B','C'][i]===id));
+  document.querySelectorAll('.demo-section').forEach(s=>s.classList.toggle('active',s.id==='tab-'+id));
 }
 </script>
 </body>
